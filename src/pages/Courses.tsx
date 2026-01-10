@@ -111,35 +111,35 @@ export default function Courses() {
 
   return (
     <div className="bg-white min-h-screen">
-      <section className="relative py-20 bg-gradient-to-br from-[#E8F6F3] to-[#F6D7D0]/30 overflow-hidden">
-        <div className="absolute top-10 right-20 w-64 h-64 bg-[#6FB5B0]/20 rounded-full blur-3xl"></div>
+      <section className="relative py-20 bg-gradient-to-br from-[#ecfdf5] to-[#F6D7D0]/30 overflow-hidden">
+        <div className="absolute top-10 right-20 w-64 h-64 bg-[#10b981]/20 rounded-full blur-3xl"></div>
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="text-center max-w-3xl mx-auto">
-            <h1 className="text-5xl md:text-6xl font-['Playfair_Display'] text-[#1A3C40] mb-6">
-              Expert-Led Skincare <span className="text-[#6FB5B0]">Courses</span>
+            <h1 className="text-5xl md:text-6xl font-sans text-[#064e3b] mb-6">
+              Expert-Led Skincare <span className="text-[#10b981]">Courses</span>
             </h1>
-            <p className="text-xl text-[#1A3C40]/70 leading-relaxed">
+            <p className="text-xl text-[#064e3b]/70 leading-relaxed">
               Learn from board-certified dermatologists and transform your understanding of skincare
             </p>
           </div>
         </div>
       </section>
 
-      <section className="py-12 bg-white border-b border-[#E8F6F3]">
+      <section className="py-12 bg-white border-b border-[#ecfdf5]">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-            <div className="flex items-center space-x-2 text-[#1A3C40]">
-              <Filter className="w-5 h-5 text-[#6FB5B0]" />
+            <div className="flex items-center space-x-2 text-[#064e3b]">
+              <Filter className="w-5 h-5 text-[#10b981]" />
               <span className="font-medium">Filter by:</span>
             </div>
 
             <div className="flex flex-wrap gap-4">
               <div className="space-y-2">
-                <label className="text-sm font-medium text-[#1A3C40] block">Category</label>
+                <label className="text-sm font-medium text-[#064e3b] block">Category</label>
                 <select
                   value={selectedCategory}
                   onChange={(e) => setSelectedCategory(e.target.value)}
-                  className="px-4 py-2 border-2 border-[#E8F6F3] rounded-full text-sm text-[#1A3C40] focus:outline-none focus:border-[#6FB5B0] bg-white"
+                  className="px-4 py-2 border-2 border-[#ecfdf5] rounded-full text-sm text-[#064e3b] focus:outline-none focus:border-[#10b981] bg-white"
                 >
                   {categories.map((cat) => (
                     <option key={cat} value={cat}>
@@ -150,11 +150,11 @@ export default function Courses() {
               </div>
 
               <div className="space-y-2">
-                <label className="text-sm font-medium text-[#1A3C40] block">Level</label>
+                <label className="text-sm font-medium text-[#064e3b] block">Level</label>
                 <select
                   value={selectedLevel}
                   onChange={(e) => setSelectedLevel(e.target.value)}
-                  className="px-4 py-2 border-2 border-[#E8F6F3] rounded-full text-sm text-[#1A3C40] focus:outline-none focus:border-[#6FB5B0] bg-white"
+                  className="px-4 py-2 border-2 border-[#ecfdf5] rounded-full text-sm text-[#064e3b] focus:outline-none focus:border-[#10b981] bg-white"
                 >
                   {levels.map((level) => (
                     <option key={level} value={level}>
@@ -171,8 +171,8 @@ export default function Courses() {
       <section className="py-16 bg-white">
         <div className="max-w-7xl mx-auto px-6">
           <div className="mb-8">
-            <p className="text-[#1A3C40]/70">
-              Showing <span className="font-semibold text-[#1A3C40]">{filteredCourses.length}</span> course
+            <p className="text-[#064e3b]/70">
+              Showing <span className="font-semibold text-[#064e3b]">{filteredCourses.length}</span> course
               {filteredCourses.length !== 1 ? 's' : ''}
             </p>
           </div>
@@ -181,9 +181,9 @@ export default function Courses() {
             {filteredCourses.map((course) => (
               <div
                 key={course.id}
-                className="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-[#E8F6F3]"
+                className="group bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-[#ecfdf5]"
               >
-                <div className="h-48 bg-gradient-to-br from-[#6FB5B0] to-[#1A3C40] flex items-center justify-center relative overflow-hidden">
+                <div className="h-48 bg-gradient-to-br from-[#10b981] to-[#064e3b] flex items-center justify-center relative overflow-hidden">
                   <GraduationCap className="w-16 h-16 text-white opacity-80 group-hover:scale-110 transition-transform duration-300" />
                   <div className="absolute top-4 right-4 px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-white text-xs font-medium">
                     {course.level}
@@ -192,25 +192,25 @@ export default function Courses() {
 
                 <div className="p-6 space-y-4">
                   <div className="flex items-center justify-between text-sm">
-                    <span className="px-3 py-1 bg-[#E8F6F3] text-[#6FB5B0] rounded-full font-medium">
+                    <span className="px-3 py-1 bg-[#ecfdf5] text-[#10b981] rounded-full font-medium">
                       {course.category}
                     </span>
                     <div className="flex items-center space-x-1">
-                      <Star className="w-4 h-4 fill-[#6FB5B0] text-[#6FB5B0]" />
-                      <span className="font-medium text-[#1A3C40]">{course.rating}</span>
-                      <span className="text-[#1A3C40]/60">({course.students})</span>
+                      <Star className="w-4 h-4 fill-[#10b981] text-[#10b981]" />
+                      <span className="font-medium text-[#064e3b]">{course.rating}</span>
+                      <span className="text-[#064e3b]/60">({course.students})</span>
                     </div>
                   </div>
 
-                  <h3 className="text-xl font-['Playfair_Display'] text-[#1A3C40] group-hover:text-[#6FB5B0] transition-colors">
+                  <h3 className="text-xl font-sans text-[#064e3b] group-hover:text-[#10b981] transition-colors">
                     {course.title}
                   </h3>
 
-                  <p className="text-[#1A3C40]/70 text-sm leading-relaxed line-clamp-2">
+                  <p className="text-[#064e3b]/70 text-sm leading-relaxed line-clamp-2">
                     {course.description}
                   </p>
 
-                  <div className="flex items-center justify-between text-sm text-[#1A3C40]/70 pt-2">
+                  <div className="flex items-center justify-between text-sm text-[#064e3b]/70 pt-2">
                     <div className="flex items-center space-x-4">
                       <div className="flex items-center space-x-1">
                         <GraduationCap className="w-4 h-4" />
@@ -223,13 +223,13 @@ export default function Courses() {
                     </div>
                   </div>
 
-                  <div className="pt-2 text-xs text-[#1A3C40]/60">
+                  <div className="pt-2 text-xs text-[#064e3b]/60">
                     By {course.instructor}
                   </div>
 
-                  <div className="flex items-center justify-between pt-4 border-t border-[#E8F6F3]">
-                    <span className="text-2xl font-bold text-[#1A3C40]">{course.price}</span>
-                    <button className="px-6 py-2.5 bg-gradient-to-r from-[#6FB5B0] to-[#1A3C40] text-white rounded-full text-sm font-medium hover:shadow-lg hover:shadow-[#6FB5B0]/30 transition-all duration-300 hover:scale-105">
+                  <div className="flex items-center justify-between pt-4 border-t border-[#ecfdf5]">
+                    <span className="text-2xl font-bold text-[#064e3b]">{course.price}</span>
+                    <button className="px-6 py-2.5 bg-gradient-to-r from-[#10b981] to-[#064e3b] text-white rounded-full text-sm font-medium hover:shadow-lg hover:shadow-[#10b981]/30 transition-all duration-300 hover:scale-105">
                       Enroll Now
                     </button>
                   </div>
@@ -240,30 +240,30 @@ export default function Courses() {
         </div>
       </section>
 
-      <section className="py-24 bg-gradient-to-br from-[#E8F6F3] to-white">
+      <section className="py-24 bg-gradient-to-br from-[#ecfdf5] to-white">
         <div className="max-w-4xl mx-auto px-6">
           <div className="bg-white rounded-3xl p-12 shadow-xl text-center">
-            <div className="w-20 h-20 bg-gradient-to-br from-[#6FB5B0] to-[#1A3C40] rounded-full flex items-center justify-center mx-auto mb-6">
+            <div className="w-20 h-20 bg-gradient-to-br from-[#10b981] to-[#064e3b] rounded-full flex items-center justify-center mx-auto mb-6">
               <Award className="w-10 h-10 text-white" />
             </div>
-            <h2 className="text-3xl md:text-4xl font-['Playfair_Display'] text-[#1A3C40] mb-4">
+            <h2 className="text-3xl md:text-4xl font-sans text-[#064e3b] mb-4">
               Why Choose Our Courses?
             </h2>
-            <p className="text-lg text-[#1A3C40]/70 mb-8 max-w-2xl mx-auto">
+            <p className="text-lg text-[#064e3b]/70 mb-8 max-w-2xl mx-auto">
               Every course is created by board-certified dermatologists with years of clinical experience. You'll receive certificates upon completion and lifetime access to all materials.
             </p>
             <div className="grid md:grid-cols-3 gap-6 mt-8">
               <div className="space-y-2">
-                <div className="text-3xl font-bold text-[#6FB5B0]">50K+</div>
-                <p className="text-sm text-[#1A3C40]/70">Happy Students</p>
+                <div className="text-3xl font-bold text-[#10b981]">50K+</div>
+                <p className="text-sm text-[#064e3b]/70">Happy Students</p>
               </div>
               <div className="space-y-2">
-                <div className="text-3xl font-bold text-[#6FB5B0]">4.8</div>
-                <p className="text-sm text-[#1A3C40]/70">Average Rating</p>
+                <div className="text-3xl font-bold text-[#10b981]">4.8</div>
+                <p className="text-sm text-[#064e3b]/70">Average Rating</p>
               </div>
               <div className="space-y-2">
-                <div className="text-3xl font-bold text-[#6FB5B0]">100%</div>
-                <p className="text-sm text-[#1A3C40]/70">Money-Back Guarantee</p>
+                <div className="text-3xl font-bold text-[#10b981]">100%</div>
+                <p className="text-sm text-[#064e3b]/70">Money-Back Guarantee</p>
               </div>
             </div>
           </div>

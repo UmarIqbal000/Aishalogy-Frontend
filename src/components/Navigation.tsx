@@ -1,69 +1,72 @@
-import { Sparkles } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 
-type Page = 'home' | 'about' | 'courses' | 'quiz' | 'magazine';
+export default function Navigation() {
+  const location = useLocation();
 
-interface NavigationProps {
-  currentPage: Page;
-  onNavigate: (page: Page) => void;
-}
-
-export default function Navigation({ currentPage, onNavigate }: NavigationProps) {
-  const navItems: { label: string; page: Page }[] = [
-    { label: 'Home', page: 'home' },
-    { label: 'About', page: 'about' },
-    { label: 'Courses', page: 'courses' },
-    { label: 'Skincare Quiz', page: 'quiz' },
-    { label: 'Magazine', page: 'magazine' },
+  const navItems = [
+    { label: 'Home', path: '/' },
+    { label: 'About', path: '/about' },
+    { label: 'Courses', path: '/courses' },
+    { label: 'Skincare Quiz', path: '/quiz' },
+    { label: 'Magazine', path: '/magazine' },
   ];
+
+  const isActive = (path: string) => {
+    if (path === '/') {
+      return location.pathname === '/' || location.pathname === '/home';
+    }
+    return location.pathname === path;
+  };
 
   return (
     <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-[#E8F6F3] transition-all duration-300">
       <div className="max-w-7xl mx-auto px-6 py-4">
         <div className="flex items-center justify-between">
-          <button
-            onClick={() => onNavigate('home')}
+          <Link
+            to="/"
             className="flex items-center space-x-2 group"
           >
-            <div className="w-10 h-10 bg-gradient-to-br from-[#6FB5B0] to-[#1A3C40] rounded-full flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-              <Sparkles className="w-5 h-5 text-white" />
-            </div>
-            <span className="text-2xl font-['Playfair_Display'] text-[#1A3C40] font-semibold">
+            <img src="/aishalogy-logo.png" alt="Aishalogy Logo" className="w-10 h-10 object-contain" />
+            <span className="text-2xl font-sans text-[#064e3b] font-semibold">
               Aishalogy
             </span>
-          </button>
+          </Link>
 
           <div className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
-              <button
-                key={item.page}
-                onClick={() => onNavigate(item.page)}
+              <Link
+                key={item.path}
+                to={item.path}
                 className={`text-sm font-medium transition-all duration-300 relative group ${
-                  currentPage === item.page
-                    ? 'text-[#6FB5B0]'
-                    : 'text-[#1A3C40] hover:text-[#6FB5B0]'
+                  isActive(item.path)
+                    ? 'text-[#10b981]'
+                    : 'text-[#064e3b] hover:text-[#10b981]'
                 }`}
               >
                 {item.label}
                 <span
-                  className={`absolute -bottom-1 left-0 w-full h-0.5 bg-[#6FB5B0] transition-transform duration-300 ${
-                    currentPage === item.page
+                  className={`absolute -bottom-1 left-0 w-full h-0.5 bg-[#10b981] transition-transform duration-300 ${
+                    isActive(item.path)
                       ? 'scale-x-100'
                       : 'scale-x-0 group-hover:scale-x-100'
                   }`}
                 />
-              </button>
+              </Link>
             ))}
           </div>
 
-          <button className="hidden md:block px-6 py-2.5 bg-gradient-to-r from-[#6FB5B0] to-[#1A3C40] text-white rounded-full font-medium text-sm hover:shadow-lg hover:shadow-[#6FB5B0]/30 transition-all duration-300 hover:scale-105">
+          <Link 
+            to="/quiz"
+            className="hidden md:block px-6 py-2.5 bg-gradient-to-r from-[#10b981] to-[#064e3b] text-white rounded-full font-medium text-sm hover:shadow-lg hover:shadow-[#10b981]/30 transition-all duration-300 hover:scale-105"
+          >
             Get Started
-          </button>
+          </Link>
 
           <button className="md:hidden p-2">
             <div className="w-6 h-5 flex flex-col justify-between">
-              <span className="w-full h-0.5 bg-[#1A3C40] rounded"></span>
-              <span className="w-full h-0.5 bg-[#1A3C40] rounded"></span>
-              <span className="w-full h-0.5 bg-[#1A3C40] rounded"></span>
+              <span className="w-full h-0.5 bg-[#064e3b] rounded"></span>
+              <span className="w-full h-0.5 bg-[#064e3b] rounded"></span>
+              <span className="w-full h-0.5 bg-[#064e3b] rounded"></span>
             </div>
           </button>
         </div>
